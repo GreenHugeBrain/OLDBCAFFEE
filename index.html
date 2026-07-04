@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old Café — კოტე აფხაზის 40/13, თბილისი</title>
+  <meta name="description" content="Old Café — საიდუმლო ბაღი, ცოცხალი მუსიკა, ქართული ღვინო, კატა ბაგირა. ღიაა 1:00-მდე. ☎ 595 79 73 76" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans+Georgian:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+    :root {
+      --forest:  #1c2e1c;
+      --forest2: #243624;
+      --forest3: #2e4430;
+      --moss:    #4e7250;
+      --moss-lt: #6a9a6c;
+      --amber:   #e09428;
+      --amber-lt:#f0b040;
+      --amber-dim:rgba(224,148,40,0.12);
+      --amber-border:rgba(224,148,40,0.25);
+      --cream:   #f5efe0;
+      --cream2:  #ede4d0;
+      --parch:   #e4d9c0;
+      --ink:     #1a1208;
+      --brown:   #5a4030;
+      --muted:   #8a7460;
+      --border:  rgba(26,18,8,0.1);
+      --glow:    rgba(224,148,40,0.15);
+    }
+
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body {
+      font-family:'Noto Sans Georgian','DM Sans',sans-serif;
+      background:var(--cream); color:var(--ink); overflow-x:hidden;
+      cursor:none;
+    }
+
+    /* ── CURSOR (paw print) ── */
+    #cur {
+      position:fixed; z-index:9999; pointer-events:none;
+      font-size:1.1rem; transform:translate(-50%,-50%);
+      transition:transform 0.25s, opacity 0.2s;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+    #cur.h { transform:translate(-50%,-50%) scale(1.5); }
+
+    /* ── FIREFLY PARTICLES ── */
+    .firefly {
+      position:fixed; pointer-events:none; z-index:0;
+      width:4px; height:4px; border-radius:50%;
+      background:var(--amber-lt);
+      filter:blur(1px);
+      animation:fly var(--dur,12s) var(--del,0s) ease-in-out infinite;
+    }
+    @keyframes fly {
+      0%   { transform:translate(0,0) scale(1); opacity:0; }
+      15%  { opacity:0.8; }
+      50%  { transform:translate(var(--tx,40px),var(--ty,-60px)) scale(1.2); opacity:0.5; }
+      85%  { opacity:0.7; }
+      100% { transform:translate(0,0) scale(1); opacity:0; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:26px 64px; transition:all 0.5s;
+    }
+    nav.s {
+      background:rgba(245,239,224,0.95);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+      padding:14px 64px;
+      box-shadow:0 4px 24px rgba(26,18,8,0.07);
+    }
+    .logo { text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .logo-icon { font-size:1.4rem; }
+    .logo-name {
+      font-family:'Abril Fatface',serif;
+      font-size:1.5rem; color:var(--forest); line-height:1; letter-spacing:-0.01em;
+    }
+    .logo-name span { color:var(--moss); }
+    nav.s .logo-name { color:var(--forest); }
+    .nav-links { display:flex; gap:34px; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--muted);
+      font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+      transition:color 0.3s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0;
+      width:0; height:1.5px; background:var(--moss); transition:width 0.3s;
+    }
+    .nav-links a:hover { color:var(--moss); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-call {
+      display:flex; align-items:center; gap:8px;
+      padding:9px 22px; border-radius:100px;
+      background:var(--forest); color:var(--cream);
+      font-size:0.72rem; font-weight:600; letter-spacing:0.06em;
+      text-decoration:none; transition:all 0.3s;
+    }
+    .nav-call:hover { background:var(--forest3); transform:translateY(-1px); box-shadow:0 8px 22px rgba(28,46,28,0.25); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh; background:var(--forest);
+      position:relative; overflow:hidden;
+      display:flex; align-items:center;
+    }
+    /* Night garden bg */
+    .hero-bg {
+      position:absolute; inset:0;
+      background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80') center/cover no-repeat;
+      filter:saturate(0.4) brightness(0.25) hue-rotate(40deg);
+      animation:bgDrift 25s ease-in-out infinite alternate;
+    }
+    @keyframes bgDrift { from{transform:scale(1) translateX(0);} to{transform:scale(1.06) translateX(-20px);} }
+    /* Warm glow overlay */
+    .hero-glow {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(224,148,40,0.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 30%, rgba(78,114,80,0.12) 0%, transparent 50%),
+        linear-gradient(to top, rgba(28,46,28,0.8) 0%, transparent 60%);
+    }
+    /* Hanging lights effect */
+    .lights-row {
+      position:absolute; top:0; left:0; right:0; height:120px;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse 12px 40px at 8% 0, rgba(240,176,64,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 35px at 18% 0, rgba(240,176,64,0.4) 0%, transparent 100%),
+        radial-gradient(ellipse 12px 40px at 28% 0, rgba(240,176,64,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 32px at 38% 0, rgba(240,176,64,0.35) 0%, transparent 100%),
+        radial-gradient(ellipse 12px 40px at 48% 0, rgba(240,176,64,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 35px at 58% 0, rgba(240,176,64,0.4) 0%, transparent 100%),
+        radial-gradient(ellipse 12px 40px at 68% 0, rgba(240,176,64,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 32px at 78% 0, rgba(240,176,64,0.35) 0%, transparent 100%),
+        radial-gradient(ellipse 12px 40px at 88% 0, rgba(240,176,64,0.5) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 35px at 95% 0, rgba(240,176,64,0.4) 0%, transparent 100%);
+    }
+    /* Wire line for lights */
+    .lights-wire {
+      position:absolute; top:8px; left:0; right:0; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(240,176,64,0.25), rgba(240,176,64,0.15), rgba(240,176,64,0.25), transparent);
+      pointer-events:none;
+    }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      max-width:1160px; margin:0 auto;
+      padding:120px 64px 90px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:60px; align-items:center;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:0.6rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase;
+      color:var(--amber-lt); margin-bottom:20px;
+      animation:fu 0.8s ease both;
+    }
+    .hero-eyebrow-dot { width:5px; height:5px; border-radius:50%; background:var(--amber-lt); animation:blink 2.5s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+    h1 {
+      font-family:'Abril Fatface',serif;
+      font-size:clamp(4rem,9vw,7.5rem);
+      color:var(--cream); line-height:0.9; letter-spacing:-0.02em;
+      margin-bottom:10px;
+      animation:fu 0.8s 0.1s ease both;
+    }
+    h1 span { color:var(--amber-lt); }
+    .hero-sub {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:clamp(1.1rem,2.5vw,1.6rem); font-weight:400;
+      color:rgba(245,239,224,0.5); margin-bottom:30px;
+      animation:fu 0.8s 0.18s ease both;
+    }
+    .hero-rule {
+      width:70px; height:1.5px;
+      background:linear-gradient(90deg,var(--amber),var(--moss-lt),transparent);
+      margin-bottom:26px;
+      animation:fu 0.8s 0.24s ease both;
+    }
+    .hero-desc {
+      font-size:0.92rem; color:rgba(245,239,224,0.55);
+      line-height:1.95; font-weight:300; max-width:420px;
+      margin-bottom:40px;
+      animation:fu 0.8s 0.3s ease both;
+    }
+    .hero-tags {
+      display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;
+      animation:fu 0.8s 0.36s ease both;
+    }
+    .htag {
+      padding:7px 16px; border-radius:100px;
+      border:1px solid rgba(224,148,40,0.3);
+      background:rgba(224,148,40,0.1);
+      color:var(--amber-lt); font-size:0.68rem; font-weight:600; letter-spacing:0.04em;
+    }
+    .hero-btns {
+      display:flex; gap:12px; flex-wrap:wrap;
+      animation:fu 0.8s 0.42s ease both;
+    }
+    .btn-amber {
+      padding:14px 32px; border-radius:100px;
+      background:var(--amber); color:var(--ink);
+      font-size:0.78rem; font-weight:700; letter-spacing:0.06em;
+      text-decoration:none; transition:all 0.3s; position:relative; overflow:hidden;
+    }
+    .btn-amber::before {
+      content:''; position:absolute; inset:0;
+      background:var(--amber-lt); transform:scale(0); border-radius:100px;
+      transition:transform 0.4s;
+    }
+    .btn-amber:hover::before { transform:scale(1); }
+    .btn-amber:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(224,148,40,0.35); }
+    .btn-amber span { position:relative; z-index:1; }
+    .btn-ghost {
+      padding:14px 32px; border-radius:100px;
+      border:1.5px solid rgba(245,239,224,0.2);
+      color:rgba(245,239,224,0.7); font-size:0.78rem; font-weight:600;
+      text-decoration:none; transition:all 0.3s;
+    }
+    .btn-ghost:hover { border-color:rgba(245,239,224,0.5); color:var(--cream); transform:translateY(-2px); }
+
+    /* Hero right — garden scene illustration */
+    .hero-right {
+      position:relative; height:560px;
+      animation:fu 0.9s 0.25s ease both;
+    }
+    .hr-img {
+      position:absolute; border-radius:24px; overflow:hidden;
+      box-shadow:0 24px 64px rgba(0,0,0,0.35);
+    }
+    .hr-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; }
+    .hr-img:hover img { transform:scale(1.04); }
+    .hr-main { width:300px; height:400px; top:0; left:20px; border-radius:50% 24px 24px 24px; animation:floatA 9s ease-in-out infinite; }
+    .hr-sec  { width:220px; height:280px; bottom:0; right:0; animation:floatB 12s ease-in-out infinite; border:3px solid rgba(224,148,40,0.3); }
+    @keyframes floatA { 0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-14px) rotate(-1deg);} }
+    @keyframes floatB { 0%,100%{transform:translateY(0) rotate(2deg);} 50%{transform:translateY(-10px) rotate(2deg);} }
+    /* Cat card */
+    .hr-cat {
+      position:absolute; bottom:80px; left:-20px; z-index:4;
+      background:rgba(28,46,28,0.9); backdrop-filter:blur(12px);
+      border:1px solid rgba(224,148,40,0.3); border-radius:18px;
+      padding:16px 20px; animation:floatB 11s ease-in-out infinite;
+    }
+    .hr-cat-emoji { font-size:2rem; margin-bottom:6px; display:block; }
+    .hr-cat-name { font-family:'Lora',serif; font-style:italic; font-size:0.95rem; color:var(--amber-lt); }
+    .hr-cat-sub { font-size:0.6rem; color:rgba(245,239,224,0.4); text-transform:uppercase; letter-spacing:0.12em; margin-top:2px; }
+    /* Live music badge */
+    .hr-music {
+      position:absolute; top:10px; right:-10px; z-index:4;
+      background:var(--amber); border-radius:100px;
+      padding:8px 16px;
+      display:flex; align-items:center; gap:8px;
+      box-shadow:0 8px 24px rgba(224,148,40,0.4);
+      animation:musicPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes musicPulse { 0%,100%{box-shadow:0 8px 24px rgba(224,148,40,0.4);} 50%{box-shadow:0 8px 32px rgba(224,148,40,0.7);} }
+    .hr-music span { font-size:0.62rem; font-weight:800; color:var(--ink); letter-spacing:0.1em; text-transform:uppercase; }
+    .music-bars { display:flex; align-items:flex-end; gap:2px; height:14px; }
+    .mb { width:3px; background:var(--ink); border-radius:1px; animation:bar 1.2s ease-in-out infinite; }
+    .mb:nth-child(1){height:6px;animation-delay:0s}
+    .mb:nth-child(2){height:12px;animation-delay:0.1s}
+    .mb:nth-child(3){height:8px;animation-delay:0.2s}
+    .mb:nth-child(4){height:14px;animation-delay:0.15s}
+    .mb:nth-child(5){height:5px;animation-delay:0.05s}
+    @keyframes bar {
+      0%,100%{transform:scaleY(0.4);} 50%{transform:scaleY(1);}
+    }
+
+    @keyframes fu { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ── GREEN TICKER ── */
+    .ticker { background:var(--moss); padding:11px 0; overflow:hidden; }
+    .ticker-inner { display:flex; animation:tick 26s linear infinite; white-space:nowrap; }
+    .tick-item {
+      color:rgba(245,239,224,0.75); font-size:0.6rem; font-weight:700;
+      letter-spacing:0.22em; text-transform:uppercase; padding:0 28px;
+      display:flex; align-items:center; gap:28px;
+    }
+    .tick-item::after { content:'🌿'; font-size:0.65rem; opacity:0.7; }
+    @keyframes tick { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ── REVEAL ── */
+    .rv  { opacity:0; transform:translateY(28px); transition:opacity 0.75s ease,transform 0.75s ease; }
+    .rvl { opacity:0; transform:translateX(-32px); transition:opacity 0.75s ease,transform 0.75s ease; }
+    .rvr { opacity:0; transform:translateX(32px);  transition:opacity 0.75s ease,transform 0.75s ease; }
+    .rv.on,.rvl.on,.rvr.on { opacity:1; transform:none; }
+    .d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+    .d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+
+    /* ── LAYOUT ── */
+    .sec { padding:108px 64px; }
+    .ct  { max-width:1160px; margin:0 auto; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:12px;
+      font-size:0.58rem; font-weight:700; letter-spacing:0.26em; text-transform:uppercase;
+      color:var(--moss); margin-bottom:16px;
+    }
+    .eyebrow::before { content:'🌿'; font-size:0.75rem; }
+    .h2 {
+      font-family:'Abril Fatface',serif;
+      font-size:clamp(2.4rem,5vw,3.8rem); line-height:0.95;
+      letter-spacing:-0.02em; color:var(--forest);
+      margin-bottom:16px;
+    }
+    .h2 em { font-style:italic; color:var(--moss); font-family:'Lora',serif; font-size:0.85em; }
+    .sub { font-size:0.9rem; color:var(--muted); line-height:1.95; font-weight:300; max-width:440px; }
+    .rule { width:60px; height:1.5px; background:linear-gradient(90deg,var(--moss),var(--amber),transparent); margin-bottom:28px; }
+
+    /* ── GARDEN SECTION ── */
+    #garden { background:var(--forest); position:relative; overflow:hidden; }
+    #garden::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(78,114,80,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(224,148,40,0.1) 0%, transparent 50%);
+    }
+    .garden-inner {
+      position:relative; z-index:2;
+      max-width:1160px; margin:0 auto; padding:108px 64px;
+      display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+    }
+    .garden-img { position:relative; }
+    .gi-main { border-radius:30px 8px 30px 8px; overflow:hidden; aspect-ratio:4/5; }
+    .gi-main img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(0.8) brightness(0.85); transition:filter 0.5s; }
+    .gi-main:hover img { filter:saturate(1) brightness(0.95); }
+    .gi-frame {
+      position:absolute; inset:-12px; border-radius:38px 16px 38px 16px;
+      border:1px solid rgba(224,148,40,0.2); pointer-events:none;
+    }
+    .gi-tag {
+      position:absolute; bottom:-16px; right:-16px;
+      background:var(--amber); border-radius:16px; padding:18px 22px;
+      box-shadow:0 12px 30px rgba(224,148,40,0.3);
+      animation:floatB 10s ease-in-out infinite;
+    }
+    .gi-tag-n { font-family:'Abril Fatface',serif; font-size:2.4rem; color:var(--ink); line-height:1; }
+    .gi-tag-l { font-size:0.55rem; font-weight:700; color:rgba(26,18,8,0.6); letter-spacing:0.14em; text-transform:uppercase; margin-top:3px; }
+    .garden-text .sub { color:rgba(245,239,224,0.5); margin-bottom:40px; }
+    .garden-text .h2 { color:var(--cream); }
+    .garden-text .h2 em { color:var(--amber-lt); }
+    .garden-text .eyebrow { color:var(--moss-lt); }
+    .garden-text .rule { background:linear-gradient(90deg,var(--amber-lt),var(--moss-lt),transparent); }
+    .gfeat { display:flex; flex-direction:column; gap:1px; }
+    .gf {
+      display:flex; gap:18px; align-items:center;
+      padding:16px 22px; background:rgba(245,239,224,0.04);
+      border:1px solid rgba(245,239,224,0.06); border-radius:12px;
+      margin-bottom:8px; transition:background 0.3s;
+    }
+    .gf:hover { background:rgba(245,239,224,0.08); }
+    .gf-icon { font-size:1.4rem; flex-shrink:0; }
+    .gf-body strong { display:block; font-size:0.88rem; color:rgba(245,239,224,0.85); font-weight:600; margin-bottom:2px; }
+    .gf-body span { font-size:0.75rem; color:rgba(245,239,224,0.4); line-height:1.5; }
+
+    /* ── MENU ── */
+    #menu { background:var(--cream2); }
+    .menu-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; flex-wrap:wrap; gap:20px; }
+    .menu-cats { display:flex; gap:8px; flex-wrap:wrap; }
+    .mcat {
+      padding:9px 20px; border-radius:100px; cursor:pointer;
+      border:1.5px solid var(--border); background:transparent;
+      font-size:0.72rem; font-weight:600; color:var(--muted);
+      letter-spacing:0.04em; transition:all 0.2s; font-family:inherit;
+    }
+    .mcat.active,.mcat:hover { background:var(--forest); color:var(--cream); border-color:var(--forest); }
+    .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .mi {
+      background:var(--cream); border:1px solid var(--border);
+      border-radius:16px; overflow:hidden;
+      transition:transform 0.4s, box-shadow 0.4s;
+      position:relative;
+    }
+    .mi::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--moss),var(--amber));
+      transform:scaleX(0); transform-origin:left; transition:transform 0.4s;
+    }
+    .mi:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(26,18,8,0.08); }
+    .mi:hover::after { transform:scaleX(1); }
+    .mi-img { width:100%; height:190px; overflow:hidden; }
+    .mi-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s; }
+    .mi:hover .mi-img img { transform:scale(1.06); }
+    .mi-body { padding:22px 20px; }
+    .mi-cat {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--moss); margin-bottom:6px;
+    }
+    .mi-name {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:1.1rem; color:var(--forest); margin-bottom:7px; line-height:1.2;
+    }
+    .mi-desc { font-size:0.76rem; color:var(--muted); line-height:1.65; margin-bottom:14px; }
+    .mi-foot { display:flex; justify-content:space-between; align-items:center; }
+    .mi-price { font-family:'Lora',serif; font-weight:700; color:var(--moss); font-size:1rem; }
+    .mi-tag {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--amber); background:var(--amber-dim);
+      border:1px solid var(--amber-border); border-radius:5px; padding:3px 9px;
+    }
+
+    /* ── CAT SECTION ── */
+    #bagira {
+      background:var(--forest2); padding:90px 64px;
+      text-align:center; position:relative; overflow:hidden;
+    }
+    #bagira::before {
+      content:'🐈‍⬛'; position:absolute; font-size:22rem;
+      opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%);
+      pointer-events:none; user-select:none;
+    }
+    .cat-inner { position:relative; z-index:2; max-width:700px; margin:0 auto; }
+    .cat-emoji-big { font-size:5rem; display:block; margin-bottom:24px; animation:catBob 4s ease-in-out infinite; }
+    @keyframes catBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+    .cat-h { font-family:'Abril Fatface',serif; font-size:3rem; color:var(--cream); margin-bottom:12px; letter-spacing:-0.01em; }
+    .cat-h span { color:var(--amber-lt); }
+    .cat-sub {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:1.05rem; color:rgba(245,239,224,0.45); margin-bottom:22px; line-height:1.8;
+    }
+    .cat-tag {
+      display:inline-block; padding:9px 22px; border-radius:100px;
+      border:1px solid rgba(224,148,40,0.3); background:var(--amber-dim);
+      color:var(--amber-lt); font-size:0.68rem; font-weight:700; letter-spacing:0.12em;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background:var(--cream); }
+    .rev-header { display:grid; grid-template-columns:auto 1fr; gap:60px; align-items:center; margin-bottom:64px; }
+    .rev-score {
+      background:var(--forest); border-radius:24px; padding:32px 36px;
+      text-align:center; min-width:200px;
+    }
+    .rev-num { font-family:'Abril Fatface',serif; font-size:5rem; color:var(--cream); line-height:1; }
+    .rev-stars { color:var(--amber-lt); font-size:1.1rem; letter-spacing:5px; margin-bottom:6px; }
+    .rev-of { font-size:0.68rem; color:rgba(245,239,224,0.3); letter-spacing:0.1em; text-transform:uppercase; }
+    .rev-tags-block { display:flex; flex-direction:column; gap:10px; }
+    .rtag-big {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 20px; border-radius:12px;
+      background:var(--cream2); border:1px solid var(--border);
+      transition:background 0.2s;
+    }
+    .rtag-big:hover { background:var(--parch); }
+    .rtag-big-l { font-size:0.8rem; font-weight:600; color:var(--forest); }
+    .rtag-big-n {
+      font-family:'Abril Fatface',serif; font-size:1.4rem; color:var(--moss);
+    }
+    .rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .rc {
+      background:var(--cream2); border:1px solid var(--border);
+      border-radius:18px; padding:26px;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .rc:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(26,18,8,0.07); }
+    .rc-stars { color:var(--amber); font-size:0.78rem; letter-spacing:2px; margin-bottom:14px; }
+    .rc-text {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:0.92rem; color:var(--brown); line-height:1.8; margin-bottom:18px;
+    }
+    .rc-foot { display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--border); }
+    .rc-av {
+      width:38px; height:38px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:0.9rem; color:var(--cream); flex-shrink:0;
+    }
+    .rc-av-a { background:linear-gradient(135deg,var(--forest),var(--moss)); }
+    .rc-av-b { background:linear-gradient(135deg,var(--amber),#c07818); }
+    .rc-av-c { background:linear-gradient(135deg,#5a4030,#3a2a18); }
+    .rc-name { font-weight:600; color:var(--forest); font-size:0.82rem; }
+    .rc-meta { font-size:0.62rem; color:var(--muted); }
+    .rc-chips { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px; }
+    .rchip {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--moss); background:rgba(78,114,80,0.1);
+      border:1px solid rgba(78,114,80,0.2); border-radius:5px; padding:3px 8px;
+    }
+
+    /* ── PHOTO MOSAIC ── */
+    #gallery { background:var(--forest); padding:80px 64px; }
+    .gal-hd { text-align:center; margin-bottom:44px; }
+    .gal-hd .h2 { color:var(--cream); }
+    .gal-hd .h2 em { color:var(--amber-lt); }
+    .gal-hd .eyebrow { color:var(--moss-lt); }
+    .mosaic { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .mp { border-radius:16px; overflow:hidden; position:relative; cursor:pointer; }
+    .mp img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s, filter 0.4s; filter:brightness(0.8) saturate(0.7); }
+    .mp:hover img { transform:scale(1.06); filter:brightness(0.95) saturate(1); }
+    .mp:nth-child(1) { grid-row:span 2; }
+    .mp:nth-child(5) { grid-column:span 2; }
+    .mp-h { height:200px; }
+    .mp-t { height:180px; }
+
+    /* ── VISIT ── */
+    #visit { background:var(--cream2); }
+    .visit-split { display:grid; grid-template-columns:1fr 1.1fr; gap:48px; align-items:start; }
+    .vi-card { background:var(--cream); border:1px solid var(--border); border-radius:20px; overflow:hidden; }
+    .vi-head {
+      padding:28px 30px;
+      background:linear-gradient(135deg,var(--forest),var(--forest3));
+    }
+    .vi-head-row { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+    .vi-title { font-family:'Abril Fatface',serif; font-size:1.4rem; color:var(--cream); }
+    .open-tag {
+      display:flex; align-items:center; gap:7px;
+      background:rgba(245,239,224,0.1); border-radius:100px; padding:5px 12px;
+    }
+    .open-dot { width:6px; height:6px; border-radius:50%; background:#7eff8a; animation:blink 2s ease infinite; }
+    .open-text { font-size:0.6rem; color:rgba(245,239,224,0.85); font-weight:600; }
+    .vi-sub { font-size:0.7rem; color:rgba(245,239,224,0.4); margin-top:6px; }
+    .vi-rows { }
+    .vi-row {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:16px 26px; border-bottom:1px solid var(--border); transition:background 0.2s;
+    }
+    .vi-row:last-child { border-bottom:none; }
+    .vi-row:hover { background:var(--cream2); }
+    .vi-ico {
+      width:36px; height:36px; border-radius:10px;
+      background:rgba(78,114,80,0.1); border:1px solid rgba(78,114,80,0.2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.9rem; flex-shrink:0;
+    }
+    .vi-lbl { font-size:0.58rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:2px; }
+    .vi-val { font-size:0.85rem; color:var(--forest); font-weight:500; }
+    .vi-val a { color:var(--moss); text-decoration:none; }
+    .vi-val a:hover { color:var(--forest); }
+    .svc-row { padding:16px 22px; display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid var(--border); }
+    .svc {
+      padding:7px 16px; border-radius:100px;
+      border:1.5px solid rgba(78,114,80,0.25); color:var(--moss);
+      font-size:0.68rem; font-weight:600; background:rgba(78,114,80,0.08);
+      transition:all 0.2s;
+    }
+    .svc:hover { background:var(--moss); color:var(--cream); border-color:var(--moss); }
+    .map-block { border-radius:20px; overflow:hidden; border:1px solid var(--border); }
+    .map-block iframe { display:block; width:100%; height:380px; border:none; }
+    .map-foot {
+      padding:14px 20px; background:var(--cream); border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .mf-name { font-family:'Lora',serif; font-style:italic; font-size:0.92rem; color:var(--forest); }
+    .mf-link { color:var(--moss); font-size:0.7rem; font-weight:600; text-decoration:none; }
+    .mf-link:hover { color:var(--forest); }
+
+    /* ── CTA ── */
+    #cta { background:var(--forest); padding:100px 64px; text-align:center; position:relative; overflow:hidden; }
+    .cta-lights {
+      position:absolute; top:0; left:0; right:0; height:80px;
+      background:
+        radial-gradient(ellipse 10px 30px at 10% 0,rgba(240,176,64,0.4) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 28px at 25% 0,rgba(240,176,64,0.35) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 30px at 40% 0,rgba(240,176,64,0.4) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 28px at 55% 0,rgba(240,176,64,0.35) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 30px at 70% 0,rgba(240,176,64,0.4) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 28px at 85% 0,rgba(240,176,64,0.35) 0%,transparent 100%),
+        radial-gradient(ellipse 10px 30px at 95% 0,rgba(240,176,64,0.4) 0%,transparent 100%);
+      pointer-events:none;
+    }
+    #cta .h2 { color:var(--cream); margin-bottom:12px; }
+    #cta .h2 em { color:var(--amber-lt); }
+    .cta-sub {
+      font-family:'Lora',serif; font-style:italic;
+      font-size:1.05rem; color:rgba(245,239,224,0.4); margin-bottom:36px;
+    }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; z-index:2; }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--ink); padding:40px 64px;
+      display:grid; grid-template-columns:1fr auto 1fr;
+      align-items:center; gap:24px;
+      border-top:1px solid rgba(245,239,224,0.05);
+    }
+    .f-logo { font-family:'Abril Fatface',serif; font-size:1.2rem; color:rgba(245,239,224,0.65); }
+    .f-logo span { color:var(--moss-lt); }
+    .f-copy { font-size:0.62rem; color:rgba(245,239,224,0.18); text-align:center; line-height:2; }
+    .f-copy a { color:rgba(78,114,80,0.6); text-decoration:none; }
+    .f-right { text-align:right; }
+    .f-phone { color:var(--amber-lt); font-weight:500; font-size:0.88rem; text-decoration:none; }
+    .f-phone:hover { color:var(--amber); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      nav,nav.s{padding:16px 24px;}
+      .nav-links{display:none;}
+      .hero-inner{grid-template-columns:1fr;gap:40px;padding:110px 24px 70px;}
+      .hero-right{display:none;}
+      .sec{padding:80px 24px;}
+      .garden-inner{grid-template-columns:1fr;gap:40px;padding:80px 24px;}
+      .gi-main{aspect-ratio:3/2;}
+      .menu-grid{grid-template-columns:1fr 1fr;}
+      .rev-header{grid-template-columns:1fr;}
+      .rev-grid{grid-template-columns:1fr 1fr;}
+      .mosaic{grid-template-columns:1fr 1fr;}
+      .mp:nth-child(1){grid-row:span 1;}
+      .mp:nth-child(5){grid-column:span 1;}
+      .visit-split{grid-template-columns:1fr;}
+      footer{grid-template-columns:1fr;text-align:center;}
+      .f-right{text-align:center;}
+      #bagira{padding:70px 24px;}
+      #cta{padding:80px 24px;}
+      #gallery{padding:60px 24px;}
+    }
+    @media(max-width:640px){
+      .menu-grid{grid-template-columns:1fr;}
+      .rev-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fireflies -->
+<div class="firefly" style="--dur:14s;--del:0s;--tx:60px;--ty:-80px;left:15%;top:60%;"></div>
+<div class="firefly" style="--dur:10s;--del:2s;--tx:-40px;--ty:-60px;left:35%;top:40%;"></div>
+<div class="firefly" style="--dur:16s;--del:4s;--tx:50px;--ty:-90px;left:60%;top:70%;"></div>
+<div class="firefly" style="--dur:12s;--del:1s;--tx:-60px;--ty:-50px;left:80%;top:50%;"></div>
+<div class="firefly" style="--dur:18s;--del:6s;--tx:30px;--ty:-70px;left:45%;top:80%;"></div>
+
+<div id="cur">🌿</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <span class="logo-icon">🌳</span>
+    <div>
+      <div class="logo-name">Old <span>Café</span></div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#garden">ბაღი</a></li>
+    <li><a href="#menu">მენიუ</a></li>
+    <li><a href="#bagira">ბაგირა</a></li>
+    <li><a href="#reviews">შეფასებები</a></li>
+    <li><a href="#visit">ვიზიტი</a></li>
+  </ul>
+  <a href="tel:595797376" class="nav-call">📞 595 79 73 76</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="lights-wire"></div>
+  <div class="lights-row"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        კოტე აფხაზის 40/13 · ახლა ღიაა
+      </div>
+      <h1>Old<br/><span>Café</span></h1>
+      <div class="hero-sub">საიდუმლო ბაღი, ღამის სული</div>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">
+        მორთული ბაღი, ნათებები, ცოცხალი მუსიკა და კატა ბაგირა — ეს ადგილი თბილისში ყველაზე ლამაზი საიდუმლოა. კოტე აფხაზის ქუჩაზე, 1 საათამდე.
+      </p>
+      <div class="hero-tags">
+        <span class="htag">🎵 ცოცხალი მუსიკა</span>
+        <span class="htag">🌿 საიდუმლო ბაღი</span>
+        <span class="htag">🍷 ქართული ღვინო</span>
+        <span class="htag">🐈‍⬛ ბაგირა</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-amber"><span>🌿 მენიუ</span></a>
+        <a href="#visit" class="btn-ghost">📍 გამოგვინახე</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hr-music">
+        <div class="music-bars">
+          <div class="mb"></div><div class="mb"></div><div class="mb"></div>
+          <div class="mb"></div><div class="mb"></div>
+        </div>
+        <span>Live Music</span>
+      </div>
+      <div class="hr-img hr-main">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&q=85" alt="Old Cafe garden" />
+      </div>
+      <div class="hr-img hr-sec">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=85" alt="Coffee" />
+      </div>
+      <div class="hr-cat">
+        <span class="hr-cat-emoji">🐈‍⬛</span>
+        <div class="hr-cat-name">ბაგირა</div>
+        <div class="hr-cat-sub">კაფეს სული</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">Old Café</div>
+    <div class="tick-item">საიდუმლო ბაღი</div>
+    <div class="tick-item">ცოცხალი მუსიკა</div>
+    <div class="tick-item">კატა ბაგირა</div>
+    <div class="tick-item">ქართული ღვინო</div>
+    <div class="tick-item">1:00-მდე ღიაა</div>
+    <div class="tick-item">კოტე აფხაზი 40/13</div>
+    <div class="tick-item">4.3 ★ 184 Reviews</div>
+    <div class="tick-item">Old Café</div>
+    <div class="tick-item">საიდუმლო ბაღი</div>
+    <div class="tick-item">ცოცხალი მუსიკა</div>
+    <div class="tick-item">კატა ბაგირა</div>
+    <div class="tick-item">ქართული ღვინო</div>
+    <div class="tick-item">1:00-მდე ღიაა</div>
+    <div class="tick-item">კოტე აფხაზი 40/13</div>
+    <div class="tick-item">4.3 ★ 184 Reviews</div>
+  </div>
+</div>
+
+<!-- GARDEN -->
+<section id="garden">
+  <div class="garden-inner">
+    <div class="garden-img rvl">
+      <div class="gi-main">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=85" alt="Garden cafe" loading="lazy" />
+      </div>
+      <div class="gi-frame"></div>
+      <div class="gi-tag">
+        <div class="gi-tag-n">21</div>
+        <div class="gi-tag-l">Live Music Reviews</div>
+      </div>
+    </div>
+    <div class="garden-text rvr">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2 class="h2">საიდუმლო<br/><em>ბაღი</em></h2>
+      <div class="rule"></div>
+      <p class="sub">Howoong Kang-ი ამბობდა — "A coffee stop that feels more like a secret garden." ეს ერთი წინადადება ყველაფერს ამბობს. ბოჰემური ჩვეულებები, ნათებები, მცენარეები, ყვავილები — და ყველაფრის ზემოთ, ცოცხალი მუსიკა.</p>
+      <div class="gfeat" style="margin-top:32px">
+        <div class="gf rv d1">
+          <div class="gf-icon">🎵</div>
+          <div class="gf-body">
+            <strong>ცოცხალი მუსიკა</strong>
+            <span>21 ვიზიტორი სპეციალურად ახსენებს. ლაივ კონცერტები, ბარდების სიმღერები — ყოველი ვიზიტი განსხვავებულია.</span>
+          </div>
+        </div>
+        <div class="gf rv d2">
+          <div class="gf-icon">🌿</div>
+          <div class="gf-body">
+            <strong>ბაღი და ნათებები</strong>
+            <span>გარე სივრცე — მცენარეები, ყვავილები, ჯადოსნური განათება. "The outdoor garden" — სტუმრები ხელახლა ბრუნდებიან მხოლოდ ბაღისთვის.</span>
+          </div>
+        </div>
+        <div class="gf rv d3">
+          <div class="gf-icon">🍷</div>
+          <div class="gf-body">
+            <strong>ქართული ღვინო</strong>
+            <span>14 შეფასება ღვინის შესახებ. წითელი ქართული ჭიქით, თეთრი, ლუდი — ყოველ საღამოს სრული პროგრამა.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="ct">
+    <div class="menu-top">
+      <div class="rv">
+        <span class="eyebrow">მენიუ</span>
+        <h2 class="h2" style="margin-bottom:0">სახლური<br/><em>გემო</em></h2>
+      </div>
+      <div class="menu-cats rv">
+        <button class="mcat active" onclick="filterM('all',this)">ყველა</button>
+        <button class="mcat" onclick="filterM('coffee',this)">ყავა</button>
+        <button class="mcat" onclick="filterM('wine',this)">ღვინო</button>
+        <button class="mcat" onclick="filterM('food',this)">საჭმელი</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="mGrid">
+      <div class="mi rv d1" data-cat="coffee">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Turkish Coffee" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ყავა</div>
+          <div class="mi-name">Turkish Coffee</div>
+          <p class="mi-desc">ტრადიციული თურქული ყავა, ჯეზვეში მოხარშული — მკვრივი, ნოხჩი, არარეალური.</p>
+          <div class="mi-foot"><div class="mi-price">8 ₾</div><div class="mi-tag">Traditional</div></div>
+        </div>
+      </div>
+      <div class="mi rv d2" data-cat="coffee">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Iced Coffee" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ყავა</div>
+          <div class="mi-name">Iced Coffee & Americano</div>
+          <p class="mi-desc">ყინულოვანი ყავა ცხელ დღეებში, ან კლასიკური ამერიკანო — ორივე სრულყოფილია ბაღში.</p>
+          <div class="mi-foot"><div class="mi-price">9 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d3" data-cat="wine">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Georgian Wine" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ღვინო</div>
+          <div class="mi-name">Red Georgian Wine by the Glass</div>
+          <p class="mi-desc">ქართული წითელი ჭიქით — ახალ მოსავლის ღვინო, მდიდარი, მუქი, ბაღის სუნთთქვით.</p>
+          <div class="mi-foot"><div class="mi-price">14 ₾</div><div class="mi-tag">★ 14 Reviews</div></div>
+        </div>
+      </div>
+      <div class="mi rv d4" data-cat="wine">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=600&q=80" alt="White Wine" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">ღვინო &amp; სასმელი</div>
+          <div class="mi-name">White Wine & Beer</div>
+          <p class="mi-desc">თეთრი ღვინო, ლუდი — ნებისმიერ გემოვნებაზე. Live Music-თან ერთად სრულყოფილი.</p>
+          <div class="mi-foot"><div class="mi-price">12 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d5" data-cat="food">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">საჭმელი</div>
+          <div class="mi-name">Pizza Salami &amp; Cheese</div>
+          <p class="mi-desc">სალამის და ყველის პიცა — სასიამოვნო, საღამოს საუკეთესო თანამგზავრი.</p>
+          <div class="mi-foot"><div class="mi-price">22 ₾</div></div>
+        </div>
+      </div>
+      <div class="mi rv d6" data-cat="food">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80" alt="Dumplings" loading="lazy" /></div>
+        <div class="mi-body">
+          <div class="mi-cat">საჭმელი</div>
+          <div class="mi-name">Dumplings & Lemonade</div>
+          <p class="mi-desc">პელმენი / ხინკალი სტილი და სახლური ლემონათი — ორი მარტივი, არარეალური კომბინაცია.</p>
+          <div class="mi-foot"><div class="mi-price">18 ₾</div><div class="mi-tag">Homemade</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAGIRA -->
+<section id="bagira">
+  <div class="cat-inner rv">
+    <span class="cat-emoji-big">🐈‍⬛</span>
+    <h2 class="cat-h">გამარჯობა,<br/><span>ბაგირა</span></h2>
+    <p class="cat-sub">
+      "The lovely cat Bagira 🐈‍⬛❤️" — ვიზიტორი, 1 წლის წინ.<br/>
+      ბაგირა Old Café-ის ოფიციალური მასპინძელია. ის ბაღში სეირნობს, სტუმრებს ეალერსება<br/>და ყოველი ვიზიტის ყველაზე საყვარელი ნაწილია.
+    </p>
+    <div class="cat-tag">🖤 კაფეს სული · ოფიციალური მასპინძელი</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec">
+  <div class="ct">
+    <div class="rv" style="margin-bottom:56px">
+      <span class="eyebrow">შეფასებები</span>
+      <h2 class="h2">სტუმრები<br/><em>ამბობენ</em></h2>
+    </div>
+    <div class="rev-header rv">
+      <div class="rev-score">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-num">4.3</div>
+        <div class="rev-of">184 შეფასება · Google</div>
+      </div>
+      <div class="rev-tags-block">
+        <div class="rtag-big">
+          <span class="rtag-big-l">🎵 ცოცხალი მუსიკა</span>
+          <span class="rtag-big-n">21</span>
+        </div>
+        <div class="rtag-big">
+          <span class="rtag-big-l">🍷 ღვინო</span>
+          <span class="rtag-big-n">14</span>
+        </div>
+        <div class="rtag-big">
+          <span class="rtag-big-l">🫓 ხაჭაპური</span>
+          <span class="rtag-big-n">8</span>
+        </div>
+        <div class="rtag-big">
+          <span class="rtag-big-l">🍋 სახლური ლემონათი</span>
+          <span class="rtag-big-n">2</span>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rc rv d1">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"🌳☕ A coffee stop that feels more like a secret garden. Wandering through Old Tbilisi's streets, I stumbled upon this café tucked beside — it was magical."</p>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-a">H</div>
+          <div>
+            <div class="rc-name">Howoong Kang</div>
+            <div class="rc-meta">Local Guide · 12 reviews · 9 months ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Secret Garden</span><span class="rchip">Magical</span></div>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"That was the tastiest place in Tbilisi! The food was delicious, the service was excellent, and the outdoor garden — we were truly enchanted."</p>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-b">K</div>
+          <div>
+            <div class="rc-name">Klaudia Gruszkowska</div>
+            <div class="rc-meta">Local Guide · 57 reviews · 3 years ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Best in Tbilisi</span><span class="rchip">Garden</span></div>
+      </div>
+      <div class="rc rv d3">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"The interior is filled with cute props and paintings, while the exterior is filled with plants, flowers, and lighting, creating a harmonious space. A great atmosphere to stay alone or with friends."</p>
+        <div class="rc-foot">
+          <div class="rc-av rc-av-c">H</div>
+          <div>
+            <div class="rc-name">HYEKYUNG KIM</div>
+            <div class="rc-meta">Local Guide · 691 reviews · 1 year ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Plants & Flowers</span><span class="rchip">Lighting</span><span class="rchip">Cozy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="ct">
+    <div class="gal-hd rv">
+      <span class="eyebrow">ფოტო</span>
+      <h2 class="h2">ბაღის<br/><em>კუთხეები</em></h2>
+    </div>
+    <div class="mosaic rv">
+      <div class="mp" style="grid-row:span 2"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80" alt="Garden cafe" style="height:100%;min-height:408px" loading="lazy" /></div>
+      <div class="mp mp-h"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80" alt="Cafe" loading="lazy" /></div>
+      <div class="mp mp-h"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Coffee" loading="lazy" /></div>
+      <div class="mp mp-h"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80" alt="Wine" loading="lazy" /></div>
+      <div class="mp mp-t" style="grid-column:span 2"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt="Interior" loading="lazy" /></div>
+      <div class="mp mp-t"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Barista" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec">
+  <div class="ct">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow" style="justify-content:center">გვეწვიე</span>
+      <h2 class="h2" style="text-align:center">კოტე აფხაზის<br/><em>40/13</em></h2>
+    </div>
+    <div class="visit-split">
+      <div class="rvl">
+        <div class="vi-card">
+          <div class="vi-head">
+            <div class="vi-head-row">
+              <div class="vi-title">Old Café</div>
+              <div class="open-tag">
+                <div class="open-dot"></div>
+                <div class="open-text">ღიაა · 1:00-მდე</div>
+              </div>
+            </div>
+            <div class="vi-sub">კოტე აფხაზის ქ. 40/13, თბილისი 0105</div>
+          </div>
+          <div class="vi-rows">
+            <div class="vi-row">
+              <div class="vi-ico">📍</div>
+              <div>
+                <div class="vi-lbl">მისამართი</div>
+                <div class="vi-val">კოტე აფხაზის ქ. 40/13, თბილისი 0105</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">📞</div>
+              <div>
+                <div class="vi-lbl">ტელეფონი</div>
+                <div class="vi-val"><a href="tel:595797376">595 79 73 76</a></div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">🕙</div>
+              <div>
+                <div class="vi-lbl">სამუშაო საათები</div>
+                <div class="vi-val">ყოველდღე — 1:00-მდე</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">💰</div>
+              <div>
+                <div class="vi-lbl">ფასები</div>
+                <div class="vi-val">10 – 50 ₾ ერთ ადამიანზე</div>
+              </div>
+            </div>
+          </div>
+          <div class="svc-row">
+            <div class="svc">🍽 Dine-in</div>
+            <div class="svc">🥡 Takeaway</div>
+            <div class="svc">🌿 ბაღი</div>
+            <div class="svc">🎵 Live Music</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="map-block">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.0!2d44.8040!3d41.6875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440!2s40+Kote+Afkhazi+Tbilisi!5e0!3m2!1ska!2sge!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Old Cafe on Google Maps">
+          </iframe>
+          <div class="map-foot">
+            <div class="mf-name">Old Café</div>
+            <a href="https://maps.google.com/?q=Old+Cafe+Kote+Afkhazi+40+Tbilisi" target="_blank" rel="noopener" class="mf-link">↗ Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-lights"></div>
+  <div class="ct" style="position:relative;z-index:2">
+    <span class="eyebrow rv" style="color:var(--moss-lt);justify-content:center">მოგვხედე</span>
+    <h2 class="h2 rv">ბაღი<br/><em>გელოდება</em></h2>
+    <div class="cta-sub rv">კოტე აფხაზის 40/13 · ღიაა 1:00-მდე · ბაგირა ყოველთვის სახლში</div>
+    <div class="cta-btns rv">
+      <a href="tel:595797376" class="btn-amber"><span>📞 595 79 73 76</span></a>
+      <a href="https://maps.google.com/?q=Old+Cafe+Kote+Afkhazi+40+Tbilisi" target="_blank" rel="noopener" class="btn-ghost">📍 გამოგვინახე</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Old <span>Café</span> 🌿</div>
+  <div class="f-copy">
+    © 2025 Old Café · კოტე აფხაზის ქ. 40/13, თბილისი 0105<br/>
+    Built by <a href="https://codesmyth.dev">CodesMyth</a>
+  </div>
+  <div class="f-right">
+    <a href="tel:595797376" class="f-phone">595 79 73 76</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur');
+  let cx=0,cy=0,lx=0,ly=0;
+  document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+  (function loop(){
+    lx+=(cx-lx)*0.12; ly+=(cy-ly)*0.12;
+    cur.style.left=lx+'px'; cur.style.top=ly+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.mi,.rc,.mp,.hr-img').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('h'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+  });
+
+  // Nav
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60),{passive:true});
+
+  // Reveal
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+
+  // Menu filter
+  function filterM(cat, btn){
+    document.querySelectorAll('.mcat').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#mGrid .mi').forEach(el=>{
+      const show = cat==='all' || el.dataset.cat===cat;
+      el.style.opacity = show ? '1' : '0.2';
+      el.style.transform = show ? '' : 'scale(0.97)';
+      el.style.pointerEvents = show ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
